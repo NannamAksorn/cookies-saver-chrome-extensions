@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cookie Cloner</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Cookie Cloner</h1>
+
+    <div class="info-section">
+      <div class="domain-info">
+        <span class="label">Current Domain:</span>
+        <span id="currentDomain" class="domain">Loading...</span>
+      </div>
+      <div class="cookie-count">
+        <span class="label">Cookies Found:</span>
+        <span id="cookieCount" class="count">0</span>
+      </div>
+    </div>
+
+    <div class="format-section">
+      <label class="label">Export Format:</label>
+      <div class="format-options">
+        <label class="radio-label">
+          <input type="radio" name="format" value="json" checked>
+          <span>JSON</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="format" value="netscape">
+          <span>Netscape</span>
+        </label>
+        <label class="radio-label">
+          <input type="radio" name="format" value="header">
+          <span>Header String</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="button-group">
+      <button id="copyBtn" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+        </svg>
+        Copy to Clipboard
+      </button>
+
+      <button id="saveBtn" class="btn btn-secondary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+          <polyline points="7,10 12,15 17,10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Save to File
+      </button>
+    </div>
+
+    <div class="filename-section">
+      <label for="filename" class="label">Filename:</label>
+      <input type="text" id="filename" class="input" placeholder="cookies">
+    </div>
+
+    <div class="save-options">
+      <label class="checkbox-label">
+        <input type="checkbox" id="askLocation" checked>
+        <span>Ask where to save each time</span>
+      </label>
+      <div class="last-path" id="lastPathContainer">
+        <span class="label">Last saved to:</span>
+        <span id="lastPath" class="path-text" title="">Not saved yet</span>
+      </div>
+    </div>
+
+    <div id="status" class="status hidden"></div>
+
+    <div class="preview-section">
+      <div class="preview-header">
+        <label class="label">Preview:</label>
+        <button id="togglePreview" class="btn-small">Show</button>
+      </div>
+      <textarea id="preview" class="preview hidden" readonly></textarea>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

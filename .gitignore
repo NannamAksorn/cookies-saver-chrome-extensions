@@ -1,0 +1,22 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Build artifacts
+*.zip
+*.crx
+*.pem
+
+# Exported cookies (never commit these!)
+*_cookies.json
+*_cookies.txt
+cookies.json
+cookies.txt
